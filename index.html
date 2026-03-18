@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodly - Crafted for Cravings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="#home" class="logo-link">
+            <img src="foodly.png" alt="Foodly Logo" class="logo-img">
+        </a>
+        <nav>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Sequence Section with Switcher -->
+    <section class="scroll-section" id="hero-sequence-section">
+        <div class="sticky-container">
+            <canvas id="sequence-canvas"></canvas>
+
+            <div class="text-overlays" id="sequence-text">
+                <!-- Text updated by JS -->
+                <div class="overlay-text step-1">
+                    <h2 id="text-title" class="glitch-text">Burger</h2>
+                </div>
+                <div class="overlay-text step-2">
+                    <p id="text-desc-1">Juicy flame-grilled perfection</p>
+                </div>
+                <div class="overlay-text step-3">
+                    <p id="text-desc-2">Premium - Fresh ingredients.</p>
+                </div>
+                <div class="overlay-text step-4">
+                    <p id="text-desc-3">Built for real flavor</p>
+                </div>
+            </div>
+
+            <div class="sequence-controls">
+                <button class="nav-dot active" onclick="switchSequence('burger')" data-target="burger"
+                    title="Burger"></button>
+                <button class="nav-dot" onclick="switchSequence('pizza')" data-target="pizza" title="Pizza"></button>
+                <button class="nav-dot" onclick="switchSequence('mango')" data-target="mango" title="Mango"></button>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="scroll-indicator">
+                <span>Scroll Down</span>
+                <div class="arrow-down"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar glass-panel" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">00.00</span>
+            </div>
+            <button class="checkout-btn glass-btn glow-btn" onclick="checkout()">Order Now</button>
+        </div>
+    </div>
+
+
+    <div class="modal-overlay" id="congrats-modal">
+        <div class="modal-content glass-panel" style="text-align:center;">
+            <div class="confetti">🎉</div>
+            <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 10px;">Congratulations!</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 25px;">Your order has been placed successfully.</p>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Get ready for some amazing food!</p>
+            <button class="cta-btn glass-btn" onclick="closeCongrats()">Back to Home</button>
+        </div>
+    </div>
+
+    <section id="menu" class="menu-section">
+        <div class="menu-header">
+            <h2>Our Menu</h2>
+            <p>Discover our premium selections</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-img burger-img">
+                    <img src="./images/ezgif-frame.jpg" alt="Burger">
+                </div>
+                <div class="menu-info">
+                    <h3>Burger</h3>
+                    <p>Double Aloo patty, aged cheddar, truffle mayo</p>
+                    <div class="menu-bottom">
+                        <span class="price">49.99</span>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-img pizza-img">
+                    <img src="./images/pizza/ezgif-frame-120.jpg" alt="Pizza">
+                </div>
+                <div class="menu-info">
+                    <h3>Pizza</h3>
+                    <p>Wood-fired crust, San Marzano tomatoes, fresh mozzarella</p>
+                    <div class="menu-bottom">
+                        <span class="price">99.99</span>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-img mango-img">
+                    <img src="./images/mango/ezgif-frame-120.png" alt="Mango Drink">
+                </div>
+                <div class="menu-info">
+                    <h3>Mango Drink</h3>
+                    <p>Pure tropical Alphonso mango pulp with natural sweetness</p>
+                    <div class="menu-bottom">
+                        <span class="price">39.99</span>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section" style="padding: 100px 50px; background-color: var(--bg-color);">
+        <div class="about-content glass-panel"
+            style="max-width: 800px; margin: 0 auto; padding: 40px; text-align: center; border-radius: 20px;">
+            <h2 class="gradient-text" style="font-size: 3rem; margin-bottom: 20px;">About Foodly</h2>
+            <p style="font-size: 1.2rem; color: var(--text-muted); line-height: 1.8;">
+                At Foodly, we believe that fast food doesn't have to mean compromising on quality.
+                We craft every meal using premium, real ingredients to ensure that your cravings are satisfied
+                with the best flavors possible. From our flame-grilled burgers to our stone-baked authentic pizzas,
+                everything is made fresh just for you.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section"
+        style="padding: 100px 50px; background: radial-gradient(circle at center, #1a1a1a 0%, var(--bg-color) 100%);">
+        <div class="contact-content glass-panel"
+            style="max-width: 600px; margin: 0 auto; padding: 40px; text-align: center; border-radius: 20px;">
+            <h2 class="gradient-text" style="font-size: 3rem; margin-bottom: 20px;">Contact Us</h2>
+            <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px;">Have questions or want to reach
+                out? Send us a message!</p>
+            <form style="display: flex; flex-direction: column; gap: 15px;">
+                <input type="text" placeholder="Your Name"
+                    style="padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.5); color: white; font-family: 'Poppins', sans-serif;">
+                <input type="email" placeholder="Your Email"
+                    style="padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.5); color: white; font-family: 'Poppins', sans-serif;">
+                <textarea placeholder="Your Message" rows="4"
+                    style="padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.5); color: white; resize: none; font-family: 'Poppins', sans-serif;"></textarea>
+                <button type="button" class="glass-btn" onclick="alert('Message Sent!')" style="margin-top: 10px;">Send
+                    Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="foodly.png" alt="Foodly Logo"
+                    style="height: 80px; width: auto; object-fit: contain; mix-blend-mode: multiply;">
+            </div>
+            <div class="footer-links">
+                <a href="#menu">Menu</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="social-icons">
+                <span>📘</span>
+                <span>📸</span>
+                <span>🐦</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Foodly. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
